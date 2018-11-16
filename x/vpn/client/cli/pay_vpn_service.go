@@ -13,11 +13,6 @@ import (
 	"github.com/pkg/errors"
 )
 
-const (
-	flagVPNAddress  = "vpn-node-id"
-	//flagAmount = "status"
-)
-
 func PayVpnServiceCommand(cdc *codec.Codec) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "pay-vpn",
@@ -26,7 +21,7 @@ func PayVpnServiceCommand(cdc *codec.Codec) *cobra.Command {
 			txBldr := authTxBuilder.NewTxBuilderFromCLI().WithCodec(cdc)
 			cliCtx := context.NewCLIContext().WithCodec(cdc).WithAccountDecoder(authCli.GetAccountDecoder(cdc))
 
-			vpnAddress := viper.GetString(flagVPNAddress)
+			vpnId := viper.GetString(flagVPNId)
 			amount := viper.GetString(flagAmount)
 
 			if err := cliCtx.EnsureAccountExists(); err != nil {
@@ -45,12 +40,6 @@ func PayVpnServiceCommand(cdc *codec.Codec) *cobra.Command {
 				return err
 			}
 
-			vpnAddressBytes, err := csdkTypes.AccAddressFromBech32(vpnAddress)
-
-			if err != nil {
-				return err
-			}
-
 			coins, err := csdkTypes.ParseCoins(amount)
 
 			if err != nil {
@@ -62,7 +51,7 @@ func PayVpnServiceCommand(cdc *codec.Codec) *cobra.Command {
 				return errors.Errorf("Address %s doesn't have enough coins to pay for this transaction.", from)
 			}
 
-			msg := vpn.NewMsgPayVpnService(coins,vpnAddressBytes,from,account.GetPubKey())
+			msg := vpn.NewMsgPayVpnService(coins, vpnId, from, account.GetPubKey())
 			if cliCtx.GenerateOnly {
 				return utils.PrintUnsignedStdTx(txBldr, cliCtx, []csdkTypes.Msg{msg}, false)
 			}
@@ -71,7 +60,7 @@ func PayVpnServiceCommand(cdc *codec.Codec) *cobra.Command {
 		},
 	}
 
-	cmd.Flags().String(flagVPNAddress, "", "VPN node address")
+	cmd.Flags().String(flagVPNId, "", "VPN id")
 	cmd.Flags().String(flagAmount, "", "Amount of coins")
 
 	return cmd
