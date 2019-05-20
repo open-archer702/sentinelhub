@@ -14,13 +14,13 @@ import (
 )
 
 type msgRegisterNode struct {
-	BaseReq          rest.BaseReq       `json:"base_req"`
-	Moniker          string             `json:"moniker"`
-	PricesPerGB      string             `json:"prices_per_gb"`
-	InternetSpeed    sdkTypes.Bandwidth `json:"internet_speed"`
-	EncryptionMethod string             `json:"encryption_method"`
-	Type             string             `json:"type"`
-	Version          string             `json:"version"`
+	BaseReq       rest.BaseReq       `json:"base_req"`
+	Type          string             `json:"type"`
+	Version       string             `json:"version"`
+	Moniker       string             `json:"moniker"`
+	PricesPerGB   string             `json:"prices_per_gb"`
+	InternetSpeed sdkTypes.Bandwidth `json:"internet_speed"`
+	Encryption    string             `json:"encryption"`
 }
 
 func registerNodeHandlerFunc(cliCtx context.CLIContext, cdc *codec.Codec) http.HandlerFunc {
@@ -48,9 +48,9 @@ func registerNodeHandlerFunc(cliCtx context.CLIContext, cdc *codec.Codec) http.H
 			return
 		}
 
-		msg := vpn.NewMsgRegisterNode(fromAddress,
+		msg := vpn.NewMsgRegisterNode(fromAddress, req.Type, req.Version,
 			req.Moniker, pricesPerGB, req.InternetSpeed,
-			req.EncryptionMethod, req.Type, req.Version)
+			req.Encryption)
 		if err := msg.ValidateBasic(); err != nil {
 			rest.WriteErrorResponse(w, http.StatusBadRequest, err.Error())
 			return
