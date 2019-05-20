@@ -24,12 +24,12 @@ func QuerySubscriptionCmd(cdc *codec.Codec) *cobra.Command {
 				return err
 			}
 
-			sessionData, err := cdc.MarshalJSONIndent(res, "", "  ")
+			subscriptionData, err := cdc.MarshalJSONIndent(res, "", "  ")
 			if err != nil {
 				return err
 			}
 
-			fmt.Println(string(sessionData))
+			fmt.Println(string(subscriptionData))
 
 			return nil
 		},
