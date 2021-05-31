@@ -17,7 +17,7 @@ func ParamChanges(r *rand.Rand) []simtypes.ParamChange {
 		}),
 
 		sdksimulation.NewSimParamChange(types.ModuleName, string(types.KeyInactiveDuration), func(r *rand.Rand) string {
-			return fmt.Sprintf("%s", getRandomInactiveDuration(r))
+			return fmt.Sprintf("%v", getRandomInactiveDuration(r))
 		}),
 	}
 }
