@@ -8,8 +8,6 @@ func GetQueryCommands() []*cobra.Command {
 	return []*cobra.Command{
 		queryNode(),
 		queryNodes(),
-		queryLease(),
-		queryLeases(),
 		queryParams(),
 	}
 }
@@ -24,10 +22,6 @@ func GetTxCommands() []*cobra.Command {
 		txRegister(),
 		txUpdateDetails(),
 		txUpdateStatus(),
-		txStartLease(),
-		txUpdateLeaseDetails(),
-		txRenewLease(),
-		txEndLease(),
 	)
 
 	return []*cobra.Command{cmd}
