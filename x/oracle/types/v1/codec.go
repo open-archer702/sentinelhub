@@ -9,6 +9,7 @@ import (
 func RegisterInterfaces(registry codectypes.InterfaceRegistry) {
 	registry.RegisterImplementations(
 		(*sdk.Msg)(nil),
+		&MsgUpdateParamsRequest{},
 	)
 
 	sdkmsgservice.RegisterMsgServiceDesc(registry, &_MsgService_serviceDesc)
