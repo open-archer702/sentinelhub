@@ -12,12 +12,13 @@ option (gogoproto.goproto_getters_all) = false;
 message EventCreate {
   uint64 id = 1 [(gogoproto.customname) = "ID"];
   string prov_address = 2;
-  google.protobuf.Duration duration = 3 [
+  string bytes = 3;
+  google.protobuf.Duration duration = 4 [
     (gogoproto.nullable) = false,
     (gogoproto.stdduration) = true
   ];
-  int64 gigabytes = 4;
   string prices = 5;
+  bool private = 6;
 }
 
 message EventLinkNode {
@@ -32,8 +33,9 @@ message EventUnlinkNode {
   string node_address = 3;
 }
 
-message EventUpdateStatus {
+message EventUpdate {
   uint64 id = 1 [(gogoproto.customname) = "ID"];
   string prov_address = 2;
-  sentinel.types.v1.Status status = 3;
+  bool private = 3;
+  sentinel.types.v1.Status status = 4;
 }
